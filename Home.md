@@ -169,6 +169,7 @@ LLC byte수만큼 동일한 작업 수행<br/>
 
 # -Result
  ![12](https://user-images.githubusercontent.com/40204622/41333755-6f183e14-6ed2-11e8-8e7f-241ff66ce66c.PNG)
+
 실제 data를 보여줄 때 LLC 부분의 DSAP, SSAP, CF까지 포함한 모습을 확인 가능
 
 # -Reference
