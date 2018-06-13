@@ -18,7 +18,7 @@ Altera FPGA DE2-115 Board에서 보내는 데이터를 Host PC에서 감지, 전
 사용 라이브러리: Libpcap
 
 -Algorithm
- 
+ ![1](https://user-images.githubusercontent.com/40204622/41333743-6c936f9c-6ed2-11e8-90a9-5054fba76d28.PNG)
 
 -Progression
 1. 라이브러리 설치
@@ -27,13 +27,13 @@ Windows와 Linux 환경 모두 pcap 헤더 및 라이브러리 선행 설치를 
 Windows의 경우,
 1. Winpcap 4.1.2 developer’s pack을 프로젝트 폴더에 넣고 
 2. 프로젝트 속성에서 C/C++->일반->추가 포함 디렉터리에 .. \WpdPack\Include를 추가
- 
+ ![2](https://user-images.githubusercontent.com/40204622/41333744-6ce5ed62-6ed2-11e8-9e25-f74182de7399.PNG)
 3. C/C++->전처리기->전처리기 정의 부분에서 WIN32;WPCAP;HAVE_REMOTE; 를 추가
- 
+ ![3](https://user-images.githubusercontent.com/40204622/41333745-6d18e834-6ed2-11e8-97fe-fd96c2e34588.PNG)
 4. 다음, 링커->일반->추가 라이브러리 디렉터리에서 라이브러리 ..\WpdPack\Lib 를 추가
- 
+ ![4](https://user-images.githubusercontent.com/40204622/41333746-6d510700-6ed2-11e8-81e1-331cd1798ddf.PNG)
 5. 마지막으로 링커->입력->추가 종속성에서 wpcap.lib;Packet.lib; 라이브러리를 추가
- 
+ ![5](https://user-images.githubusercontent.com/40204622/41333748-6d8c6f20-6ed2-11e8-9bc8-11bf4987b0cd.PNG)
 6. 설정을 저장하면 환경 설정이 끝남
 
 Linux의 경우, 
@@ -46,15 +46,13 @@ sudo yum-config-manager --disable rhel-6-server-optional-rpms
 가상머신 내에서 Host PC와 같은 데이터를 받기 위해선 네트워크 설정이 필요.
 VMware에서는 네트워크 설정에서 네트워크를 VMNet0로, 
 VirtualBox에서는 어댑터에 브릿지로 설정
- 
- 
+ ![6](https://user-images.githubusercontent.com/40204622/41333750-6dce11be-6ed2-11e8-9555-54d1f55ef8e8.PNG)
+ ![7](https://user-images.githubusercontent.com/40204622/41333751-6dfdb982-6ed2-11e8-9796-6dd40d3e8f3a.PNG)
 
 가상머신을 이용해서 통신을 하고 싶다면 우선 이더넷 장치를 구축해야 함
 vi /etc/sysconfig/network-scripts/ifcfg-eth0
 명령어를 이용해서 eth를 만들어준 다음, 포맷에 맞게 필요한 부분을 채움.
 이때, vi명령어 맨 뒤의 eth0부분에서 0은 임의로 다른 원하는 숫자로 바꿀 수 있고, 이를 이용해서 여러 개의 이더넷 장치를 생성할 수 있음.
-
-
 
 반드시 포함해야 될 이더넷 포맷은 다음과 같다.
 DEVICE=eth0		//pcap_findalldevs을 이용해서 불러올때 device의 이름
@@ -74,15 +72,16 @@ USERCTL=no		//사용자 제어 가능 여부
 네트워크의 종류는 크게 3가지, NAT(Network Address Translation), Host-only, Bridge가 있음
 
 1. NAT
- 
+ ![bridged](https://user-images.githubusercontent.com/40204622/41333621-0461b212-6ed2-11e8-88df-b327528124cc.jpg)
+
 가상머신은 Host PC가 연결된 네트워크에 직접적으로 접근이 불가능하지만, NAT device를 통해 물리 장치와는 별개의 정보를 가진 상태로 네트워크에 접근이 가능한 형태의 어댑터
 
 2. Host-only
- 
+ ![host-only](https://user-images.githubusercontent.com/40204622/41333622-04977f50-6ed2-11e8-8e31-59b9dae82cb2.jpg)
 가상머신은 물리장치와만 통신이 가능하며, 가상머신끼리의 통신 역시 물리장치를 통해야만 가능 한편, HostPC와 연결된 네트워크와는 직접적인 통신이 불가능하고, 물리장치만 통신 가능
 
 3. Bridge
- 
+ ![nat](https://user-images.githubusercontent.com/40204622/41333624-04ff94f0-6ed2-11e8-9950-35d150ce2c87.jpg)
 가상머신과 물리장치 모두 HostPC의 네트워크에 직접적으로 연결되어 있어 통신 가능
 주소 등의 정보 역시 모두 하나로 공유
 프로그램에 어울리는 네트워크 형태는 Bridged 네트워크
@@ -149,17 +148,18 @@ user는 패킷 데이터 포인터
 하지만, 해당 protocol은 type/length가 0x0800.
 Wireshark로 확인해본 결과 llc format의 일부를 따르므로, llc 형태를 필요에 따라 수정해서 구조체를 따로 구현
 
+![8](https://user-images.githubusercontent.com/40204622/41333752-6e58a068-6ed2-11e8-866f-de358444838d.PNG)
 전체 패킷 데이터
 Destination Address(6byte)	Source Address(6byte)
 	Type/Length(2byte)	DSAP	SSAP	Control Field(2byte)	Data
 PayLoad(42byte)
 
-
-
+![9](https://user-images.githubusercontent.com/40204622/41333753-6e8d881e-6ed2-11e8-840d-31caf4167101.PNG)
 Ethernet Header
 Destination Address	Source Address	Type/Length
 6byte	6byte	2byte
 
+![10](https://user-images.githubusercontent.com/40204622/41333754-6ed0ccdc-6ed2-11e8-8151-82789f57af1d.PNG)
 Logical Link Control
 DSAP	SSAP	Control Field
 1byte	1byte	2byte
@@ -174,7 +174,7 @@ LLC byte수만큼 동일한 작업 수행
 따라서, 데이터 값 사용시에는 LLC+Data Payload 총 46byte를 사용
 
 -Result
- 
+ ![12](https://user-images.githubusercontent.com/40204622/41333755-6f183e14-6ed2-11e8-8e7f-241ff66ce66c.PNG)
 실제 data를 보여줄 때 LLC 부분의 DSAP, SSAP, CF까지 포함한 모습을 확인 가능
 
 -Reference
