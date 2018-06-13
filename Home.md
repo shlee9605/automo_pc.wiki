@@ -91,12 +91,12 @@ Pcap_compile, pcap_setfilter는 받을 패킷 데이터의 정보를 사전에 �
 자세한 filter는 tcpdump 홈페이지에서 확인 가능
 주로 사용되는 filter는 다음과 같음
 
-Host		//Host number
-Port		//Port number
-Dst		//Destination Address
-Src		//Source Address
+Host    //Host number
+Port    //Port number
+Dst     //Destination Address
+Src     //Source Address
 
-Ip/tcp/ether	//각각 IP, TCP, Ethernet을 의미. 데이터 계층 종류
+Ip/tcp/ether     //각각 IP, TCP, Ethernet을 의미. 데이터 계층 종류
 
 Format은 주로 데이터 계층+주소 식으로 이루어짐.
 예를 들어 우리 프로그램에서 사용된 filter는
