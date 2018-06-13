@@ -1,27 +1,27 @@
 Net sniffer(Packet Capture Application Program)
 
 
--Introduction
-1. 목적
+# -Introduction
+## 1. 목적
 Altera FPGA DE2-115 Board에서 보내는 데이터를 Host PC에서 감지, 전송 받기 위함.
 
-2. 윈도우
+## 2. 윈도우
 실행환경: Windows 7, 10, Visual studio 2017
 검증: Wireshark(Windows) 2.6.1(검증)
 사용 언어: C
 사용 라이브러리: WinPcap 4.1.2 Developer's Pack+WinPcap 4.1.3+pcap 헤더
 
-3. 리눅스
+## 3. 리눅스
 실행환경: Virtualbox, CentOS 6.9
 검증: Wireshark(Redhat) (검증용)
 사용 언어: C
 사용 라이브러리: Libpcap
 
--Algorithm
+# -Algorithm
  ![1](https://user-images.githubusercontent.com/40204622/41333743-6c936f9c-6ed2-11e8-90a9-5054fba76d28.PNG)
 
--Progression
-1. 라이브러리 설치
+# -Progression
+## 1. 라이브러리 설치
 Windows와 Linux 환경 모두 pcap 헤더 및 라이브러리 선행 설치를 요구
 
 Windows의 경우,
@@ -42,10 +42,11 @@ sudo yum install libpcap-devel
 sudo yum-config-manager --disable rhel-6-server-optional-rpms
 3개의 명령어를 실행시켜서 libpcap을 다운하면 필요한 위치에 자동적으로 저장되고, pcap.h사용시 알아서 라이브러리를 호출.
 
-2. Bridge 네트워크 설정
+## 2. Bridge 네트워크 설정
 가상머신 내에서 Host PC와 같은 데이터를 받기 위해선 네트워크 설정이 필요.
 VMware에서는 네트워크 설정에서 네트워크를 VMNet0로, 
 VirtualBox에서는 어댑터에 브릿지로 설정
+
  ![6](https://user-images.githubusercontent.com/40204622/41333750-6dce11be-6ed2-11e8-9555-54d1f55ef8e8.PNG)
  ![7](https://user-images.githubusercontent.com/40204622/41333751-6dfdb982-6ed2-11e8-9796-6dd40d3e8f3a.PNG)
 
@@ -86,7 +87,7 @@ USERCTL=no		//사용자 제어 가능 여부
 주소 등의 정보 역시 모두 하나로 공유
 프로그램에 어울리는 네트워크 형태는 Bridged 네트워크
 
-3. Network filter
+## 3. Network filter
 Pcap_compile, pcap_setfilter는 받을 패킷 데이터의 정보를 사전에 제어할 수 있음.
 자세한 filter는 tcpdump 홈페이지에서 확인 가능
 주로 사용되는 filter는 다음과 같음
@@ -104,7 +105,7 @@ Format은 주로 데이터 계층+주소 식으로 이루어짐.
 로, 이는 이더넷 전송 시 설정한 source address 및 destination address
 
 
-4. PCAP Function
+## 4. PCAP Function
 프로그램에서 사용된 PCAP Function은 다음과 같음
 
 int pcap_findalldevs(pcap_if_t **alldevsp, char *errbuf)
@@ -142,7 +143,7 @@ cnt는 읽을 개수(0이면 무한)
 callback은 처리할 방법(별도로 구현)
 user는 패킷 데이터 포인터
 
-5. Ethernet Data Format (Protocol)
+## 5. Ethernet Data Format (Protocol)
 프로그램 내부에서 우리가 따로 구현한 데이터 포맷을 받기 위해 전용 구조체를 구현
 크게는 IEEE 802.3 protocol 형식을 따름
 하지만, 해당 protocol은 type/length가 0x0800.
@@ -173,11 +174,11 @@ LLC byte수만큼 동일한 작업 수행
 이후 남는 Data가 순수 Data Payload여야 되지만, 우리가 사용한 protocol은 LLC까지도 data로 사용하는 format
 따라서, 데이터 값 사용시에는 LLC+Data Payload 총 46byte를 사용
 
--Result
+# -Result
  ![12](https://user-images.githubusercontent.com/40204622/41333755-6f183e14-6ed2-11e8-8e7f-241ff66ce66c.PNG)
 실제 data를 보여줄 때 LLC 부분의 DSAP, SSAP, CF까지 포함한 모습을 확인 가능
 
--Reference
+# -Reference
 이더넷 생성-https://www.lesstif.com/pages/viewpage.action?pageId=13631535
 네트워크 설정-http://www.innervoice.in/blogs/2013/12/02/linux-bridge-virtual-networking/
 패킷 필터-https://www.tcpdump.org/manpages/pcap-filter.7.html
